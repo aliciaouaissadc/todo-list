@@ -3,9 +3,6 @@
 
 Application web de gestion de tâches réalisée en HTML, CSS et JavaScript vanilla, avec sauvegarde automatique dans le navigateur via `localStorage`.
 
-## Démo en ligne
-- [Ouvrir la To-Do List](https://aliciaouaissadc.github.io/todo-list/)
-
 ## Fonctionnalités
 - Ajouter, cocher (clic simple) et supprimer une tâche
 - Modifier une tâche existante (double-clic, `Entrée` pour valider, `Échap` pour annuler)
