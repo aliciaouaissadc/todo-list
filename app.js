@@ -20,6 +20,48 @@ function updateCounter() {
       : `${remaining} tâches restantes`;
 }
 
+function startEditing(span, li, originalIndex) {
+  const currentText = todos[originalIndex].text;
+  const editInput = document.createElement("input");
+  editInput.type = "text";
+  editInput.value = currentText;
+  editInput.className = "edit-input";
+
+  let finished = false;
+
+  const commit = () => {
+    if (finished) return;
+    finished = true;
+    const nextText = editInput.value.trim();
+    if (nextText) {
+      todos[originalIndex].text = nextText;
+      save();
+    }
+    render();
+  };
+
+  const cancel = () => {
+    if (finished) return;
+    finished = true;
+    render();
+  };
+
+  editInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commit();
+    } else if (e.key === "Escape") {
+      cancel();
+    }
+  });
+
+  editInput.addEventListener("blur", commit);
+
+  li.replaceChild(editInput, span);
+  editInput.focus();
+  editInput.select();
+}
+
 function render() {
   list.innerHTML = "";
 
@@ -36,11 +78,23 @@ function render() {
 
     const span = document.createElement("span");
     span.textContent = todo.text;
+    span.title = "Clic : terminer · Double-clic : modifier";
     span.style.cursor = "pointer";
+
+    let clickTimer = null;
     span.addEventListener("click", () => {
-      todos[originalIndex].done = !todos[originalIndex].done;
-      save();
-      render();
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => {
+        todos[originalIndex].done = !todos[originalIndex].done;
+        save();
+        render();
+      }, 220);
+    });
+
+    span.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      clearTimeout(clickTimer);
+      startEditing(span, li, originalIndex);
     });
 
     const delBtn = document.createElement("button");
